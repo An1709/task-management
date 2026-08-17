@@ -1,0 +1,299 @@
+.attachment-panel {
+  border-top: 1px solid #e0e7ef;
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+
+.attachment-panel-heading {
+  align-items: start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.attachment-panel h3 {
+  color: #26384e;
+  font-size: 0.875rem;
+  margin: 0 0 4px;
+}
+
+.attachment-panel-heading p,
+.attachment-upload-hint,
+.attachment-readonly-note,
+.attachment-operation-note {
+  color: #68798c;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.attachment-readonly-note {
+  max-width: 22ch;
+  text-align: right;
+}
+
+.attachment-upload-form {
+  background: #f3f6f9;
+  border: 1px solid #d8e1eb;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+
+.attachment-upload-form > label {
+  color: #3b4f65;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.attachment-upload-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.attachment-upload-controls input[type='file'] {
+  color: #3b4f65;
+  flex: 1 1 190px;
+  font: inherit;
+  min-width: 0;
+}
+
+.attachment-upload-controls input[type='file']::file-selector-button {
+  background: #ffffff;
+  border: 1px solid #a8bad0;
+  border-radius: 6px;
+  color: #26384e;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  margin-right: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+}
+
+.attachment-upload-controls input[type='file']:focus-visible,
+.attachment-upload-controls input[type='file']:focus-visible::file-selector-button,
+.attachment-name:focus-visible,
+.attachment-delete-trigger:focus-visible {
+  outline: 3px solid rgb(28 103 179 / 28%);
+  outline-offset: 2px;
+}
+
+.attachment-upload-controls input[type='file']:disabled,
+.attachment-upload-controls input[type='file']:disabled::file-selector-button {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.attachment-field-error,
+.attachment-action-error,
+.attachment-limit-note,
+.attachment-feedback {
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.attachment-field-error,
+.attachment-action-error {
+  background: #fdebea;
+  color: #99291f;
+}
+
+.attachment-limit-note {
+  background: #fff8e6;
+  color: #795500;
+}
+
+.attachment-feedback {
+  background: #e9f3ec;
+  color: #27613c;
+}
+
+.attachment-list {
+  border-top: 1px solid #e0e7ef;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.attachment-item {
+  border-bottom: 1px solid #e0e7ef;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 14px 0;
+}
+
+.attachment-item-details {
+  min-width: 0;
+}
+
+.attachment-name {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: #174f86;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  padding: 0;
+  text-align: left;
+}
+
+.attachment-name:hover {
+  color: #0f3f6e;
+  text-decoration-thickness: 2px;
+}
+
+.attachment-item-details p {
+  color: #68798c;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.attachment-item-actions {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.attachment-item-actions .secondary-action,
+.attachment-delete-trigger {
+  box-sizing: border-box;
+  margin: 0;
+  min-height: 44px;
+}
+
+.attachment-delete-trigger {
+  background: transparent;
+  border: 1px solid #cf7a73;
+  border-radius: 6px;
+  color: #9b2d24;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 8px 10px;
+}
+
+.attachment-delete-trigger:hover {
+  background: #fff4f2;
+}
+
+.attachment-delete-trigger:disabled,
+.attachment-name:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.attachment-delete-confirmation {
+  background: #fff4f2;
+  border: 1px solid #efb5ae;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  grid-column: 1 / -1;
+  padding: 12px;
+}
+
+.attachment-delete-confirmation p {
+  color: #6d302b;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.attachment-delete-confirmation > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.attachment-delete-confirmation button {
+  box-sizing: border-box;
+  margin: 0;
+  min-height: 44px;
+}
+
+.attachment-list-skeleton {
+  display: grid;
+  gap: 10px;
+}
+
+.attachment-list-skeleton > div {
+  animation: task-pulse 1.4s ease-in-out infinite;
+  background: #dbe4ee;
+  border-radius: 7px;
+  height: 58px;
+}
+
+.attachment-load-error {
+  display: grid;
+  gap: 10px;
+}
+
+.attachment-load-error p,
+.attachment-empty-state {
+  color: #526277;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.attachment-load-error .secondary-action {
+  justify-self: start;
+}
+
+@media (max-width: 620px) {
+  .attachment-panel-heading {
+    align-items: start;
+    display: grid;
+  }
+
+  .attachment-readonly-note {
+    max-width: none;
+    text-align: left;
+  }
+
+  .attachment-upload-controls,
+  .attachment-item {
+    align-items: stretch;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .attachment-upload-controls .secondary-action,
+  .attachment-item-actions,
+  .attachment-item-actions .secondary-action,
+  .attachment-delete-trigger,
+  .attachment-delete-confirmation > div,
+  .attachment-delete-confirmation button,
+  .attachment-load-error .secondary-action {
+    width: 100%;
+  }
+
+  .attachment-item-actions,
+  .attachment-delete-confirmation > div {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attachment-list-skeleton > div {
+    animation: none;
+  }
+}

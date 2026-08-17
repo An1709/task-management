@@ -1,0 +1,111 @@
+spring:
+  application:
+    name: task-management
+
+  datasource:
+    url: ${TASKFLOW_DB_URL:jdbc:sqlserver://localhost:1433;databaseName=task_management;encrypt=true;trustServerCertificate=true}
+    username: ${TASKFLOW_DB_USERNAME:sa}
+    password: ${TASKFLOW_DB_PASSWORD}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    hikari:
+      data-source-properties:
+        sendStringParametersAsUnicode: true
+
+  jpa:
+    database-platform: org.hibernate.dialect.SQLServerDialect
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+
+server:
+  servlet:
+    context-path: /api/v1
+
+task-management:
+  notification:
+    email:
+      enabled: ${TASKFLOW_EMAIL_ENABLED:false}
+      from-address: ${TASKFLOW_EMAIL_FROM_ADDRESS:}
+      retry-delay: ${TASKFLOW_EMAIL_RETRY_DELAY:PT1M}
+      max-retry-delay: ${TASKFLOW_EMAIL_MAX_RETRY_DELAY:PT15M}
+      claim-lease: ${TASKFLOW_EMAIL_CLAIM_LEASE:PT5M}
+      max-attempts: ${TASKFLOW_EMAIL_MAX_ATTEMPTS:5}
+      worker-batch-size: ${TASKFLOW_EMAIL_WORKER_BATCH_SIZE:20}
+      worker-queue-capacity: ${TASKFLOW_EMAIL_WORKER_QUEUE_CAPACITY:10}
+      worker-interval-ms: ${TASKFLOW_EMAIL_WORKER_INTERVAL_MS:5000}
+      smtp:
+        host: ${TASKFLOW_EMAIL_SMTP_HOST:}
+        port: ${TASKFLOW_EMAIL_SMTP_PORT:587}
+        username: ${TASKFLOW_EMAIL_SMTP_USERNAME:}
+        password: ${TASKFLOW_EMAIL_SMTP_PASSWORD:}
+        authentication-enabled: ${TASKFLOW_EMAIL_SMTP_AUTH_ENABLED:true}
+        start-tls-enabled: ${TASKFLOW_EMAIL_SMTP_STARTTLS_ENABLED:true}
+        start-tls-required: ${TASKFLOW_EMAIL_SMTP_STARTTLS_REQUIRED:false}
+        connection-timeout: ${TASKFLOW_EMAIL_SMTP_CONNECTION_TIMEOUT:PT5S}
+        read-timeout: ${TASKFLOW_EMAIL_SMTP_READ_TIMEOUT:PT10S}
+        write-timeout: ${TASKFLOW_EMAIL_SMTP_WRITE_TIMEOUT:PT10S}
+  attachment:
+    cleanup:
+      enabled: ${TASKFLOW_ATTACHMENT_CLEANUP_ENABLED:true}
+      batch-size: ${TASKFLOW_ATTACHMENT_CLEANUP_BATCH_SIZE:20}
+      worker-queue-capacity: ${TASKFLOW_ATTACHMENT_CLEANUP_WORKER_QUEUE_CAPACITY:1}
+      worker-interval-ms: ${TASKFLOW_ATTACHMENT_CLEANUP_WORKER_INTERVAL_MS:5000}
+      retry-delay: ${TASKFLOW_ATTACHMENT_CLEANUP_RETRY_DELAY:PT1M}
+      max-retry-delay: ${TASKFLOW_ATTACHMENT_CLEANUP_MAX_RETRY_DELAY:PT1H}
+      claim-lease: ${TASKFLOW_ATTACHMENT_CLEANUP_CLAIM_LEASE:PT5M}
+  storage:
+    minio:
+      endpoint: ${TASKFLOW_STORAGE_ENDPOINT:http://localhost:9000}
+      access-key: ${TASKFLOW_STORAGE_ACCESS_KEY:}
+      secret-key: ${TASKFLOW_STORAGE_SECRET_KEY:}
+      bucket: ${TASKFLOW_STORAGE_BUCKET:taskflow-attachments}
+  webhook:
+    connect-timeout: ${TASKFLOW_WEBHOOK_CONNECT_TIMEOUT:PT5S}
+    read-timeout: ${TASKFLOW_WEBHOOK_READ_TIMEOUT:PT10S}
+    retry-delay: ${TASKFLOW_WEBHOOK_RETRY_DELAY:PT1M}
+    max-retry-delay: ${TASKFLOW_WEBHOOK_MAX_RETRY_DELAY:PT15M}
+    claim-lease: ${TASKFLOW_WEBHOOK_CLAIM_LEASE:PT5M}
+    max-attempts: ${TASKFLOW_WEBHOOK_MAX_ATTEMPTS:5}
+    worker-batch-size: ${TASKFLOW_WEBHOOK_WORKER_BATCH_SIZE:20}
+    worker-queue-capacity: ${TASKFLOW_WEBHOOK_WORKER_QUEUE_CAPACITY:10}
+    worker-interval-ms: ${TASKFLOW_WEBHOOK_WORKER_INTERVAL_MS:5000}
+  admin:
+    root:
+      enabled: ${APP_ROOT_ADMIN_ENABLED:false}
+      email: ${APP_ROOT_ADMIN_EMAIL:}
+      password: ${APP_ROOT_ADMIN_PASSWORD:}
+      full-name: ${APP_ROOT_ADMIN_FULL_NAME:}
+  security:
+    rate-limit:
+      idle-timeout: ${TASKFLOW_RATE_LIMIT_IDLE_TIMEOUT:PT10M}
+      cleanup-interval-ms: ${TASKFLOW_RATE_LIMIT_CLEANUP_INTERVAL_MS:60000}
+    jwt:
+      secret: ${TASKFLOW_JWT_SECRET:local-dev-taskflow-jwt-secret-change-me-32-bytes}
+      access-token-expiration-seconds: ${TASKFLOW_JWT_ACCESS_TOKEN_EXPIRATION_SECONDS:900}
+    refresh-token-expiration-seconds: ${TASKFLOW_REFRESH_TOKEN_EXPIRATION_SECONDS:604800}
+    refresh-token-duplicate-grace-seconds: ${TASKFLOW_REFRESH_TOKEN_DUPLICATE_GRACE_SECONDS:5}
+    refresh-token-cleanup:
+      enabled: ${TASKFLOW_REFRESH_TOKEN_CLEANUP_ENABLED:true}
+      retention: ${TASKFLOW_REFRESH_TOKEN_RETENTION:P30D}
+      cron: "${TASKFLOW_REFRESH_TOKEN_CLEANUP_CRON:0 15 3 * * *}"
+      batch-size: ${TASKFLOW_REFRESH_TOKEN_CLEANUP_BATCH_SIZE:500}
+    refresh-cookie:
+      name: ${TASKFLOW_REFRESH_COOKIE_NAME:taskflow_refresh_token}
+      secure: ${TASKFLOW_REFRESH_COOKIE_SECURE:true}
+      same-site: ${TASKFLOW_REFRESH_COOKIE_SAME_SITE:Strict}
+      path: ${TASKFLOW_REFRESH_COOKIE_PATH:/api/v1/auth}
+      domain: ${TASKFLOW_REFRESH_COOKIE_DOMAIN:}
+      allowed-origins: ${TASKFLOW_AUTH_ALLOWED_ORIGINS:http://localhost:5173}
+  websocket:
+    ticket:
+      expiration-seconds: ${TASKFLOW_WEBSOCKET_TICKET_EXPIRATION_SECONDS:60}
+      cleanup-interval-ms: ${TASKFLOW_WEBSOCKET_TICKET_CLEANUP_INTERVAL_MS:60000}

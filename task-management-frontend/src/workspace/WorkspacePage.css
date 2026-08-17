@@ -1,0 +1,67 @@
+.workspace-placeholder {
+  align-items: center;
+  background: #f3f6fa;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.workspace-placeholder > div {
+  max-width: 560px;
+}
+
+.workspace-placeholder .auth-brand-mark {
+  margin-bottom: 25px;
+}
+
+.workspace-placeholder h1 {
+  color: #14243a;
+  font-size: clamp(1.9rem, 6vw, 2.45rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.workspace-placeholder p {
+  color: #526277;
+  font-size: 0.975rem;
+  line-height: 1.55;
+  margin: 16px 0 0;
+}
+
+.secondary-action {
+  background: #ffffff;
+  border: 1px solid #1f5fa9;
+  border-radius: 8px;
+  color: #1b5d9f;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+  margin-top: 24px;
+  min-height: 44px;
+  padding: 9px 16px;
+}
+
+.secondary-action:hover:not(:disabled) {
+  background: #edf4fb;
+}
+
+.secondary-action:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.secondary-action:focus-visible {
+  outline: 3px solid #8cc3f7;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .workspace-placeholder {
+    padding: 16px;
+  }
+}

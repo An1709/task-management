@@ -1,0 +1,550 @@
+.member-page {
+  width: 100%;
+}
+
+.member-page-heading {
+  align-items: center;
+}
+
+.member-access-badge {
+  background: #edf2f7;
+  border-radius: 999px;
+  color: #4b5f75;
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 750;
+  padding: 6px 11px;
+}
+
+.member-access-owner {
+  background: #e4eef8;
+  color: #18558f;
+}
+
+.member-success-notice {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: -12px 0 22px;
+}
+
+.member-success-notice button {
+  background: transparent;
+  border: 0;
+  color: #1f5e34;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 750;
+  padding: 5px;
+}
+
+.member-readonly-note {
+  align-items: flex-start;
+  background: #eef4fa;
+  border: 1px solid #bfd0e2;
+  border-radius: 10px;
+  color: #34506d;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: -10px 0 22px;
+  padding: 14px 16px;
+}
+
+.member-readonly-note span {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.member-management-layout {
+  align-items: start;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.member-management-readonly {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.member-owner-controls {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+
+.member-list-panel,
+.member-add-panel {
+  background: #ffffff;
+  border: 1px solid #d8e0ea;
+  border-radius: 12px;
+}
+
+.member-list-panel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.member-add-panel {
+  padding: 22px;
+}
+
+.ownership-transfer-confirmation {
+  background: #fff8e8;
+  border: 1px solid #dfc786;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  padding: 13px;
+}
+
+.ownership-transfer-confirmation p {
+  color: #624d1f;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ownership-transfer-confirmation > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ownership-transfer-confirmation button {
+  min-height: 42px;
+}
+
+.member-panel-heading h2 {
+  color: #14243a;
+  font-size: 1.125rem;
+  margin: 4px 0 5px;
+}
+
+.member-panel-heading > p:not(.page-context) {
+  color: #5a697c;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.member-list-heading {
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 22px;
+}
+
+.member-list-heading > span {
+  color: #647388;
+  font-size: 0.8125rem;
+}
+
+.member-list {
+  transition: opacity 180ms ease-out;
+}
+
+.member-list[aria-busy='true'] {
+  opacity: 0.7;
+}
+
+.member-row {
+  align-items: center;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 42px minmax(150px, 1fr) auto;
+  padding: 18px 22px;
+}
+
+.member-row + .member-row {
+  border-top: 1px solid #e2e8f0;
+}
+
+.member-avatar {
+  align-items: center;
+  background: #e8edf3;
+  border-radius: 9px;
+  color: #40556c;
+  display: flex;
+  font-size: 0.9rem;
+  font-weight: 800;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.member-avatar-owner {
+  background: #deebf7;
+  color: #18558f;
+}
+
+.member-avatar-editor {
+  background: #e5f1e8;
+  color: #2e6840;
+}
+
+.member-avatar-viewer {
+  background: #edf0f4;
+  color: #536276;
+}
+
+.member-identity {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.member-name-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.member-name-row strong {
+  font-size: 0.94rem;
+}
+
+.member-you-label {
+  color: #346da9;
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.member-user-id,
+.member-joined {
+  color: #647388;
+  font-size: 0.78rem;
+}
+
+.member-user-id {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.member-role-badge {
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 750;
+  padding: 5px 9px;
+}
+
+.member-role-owner {
+  background: #e4eef8;
+  color: #18558f;
+}
+
+.member-role-editor {
+  background: #e7f3ea;
+  color: #28603a;
+}
+
+.member-role-viewer {
+  background: #edf0f4;
+  color: #4f6074;
+}
+
+.member-row-controls {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  grid-column: 2 / -1;
+  justify-content: flex-end;
+}
+
+.member-row-controls select,
+.member-add-form select {
+  background: #ffffff;
+  border: 1px solid #aebdcd;
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: #14243a;
+  font: inherit;
+  min-height: 42px;
+  padding: 8px 34px 8px 11px;
+}
+
+.member-row-controls select:hover:not(:disabled),
+.member-add-form select:hover:not(:disabled) {
+  border-color: #71869d;
+}
+
+.member-row-controls select:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.member-save-role {
+  min-height: 42px;
+}
+
+.member-remove-trigger {
+  background: transparent;
+  border: 0;
+  color: #a13a35;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 750;
+  min-height: 42px;
+  padding: 8px;
+}
+
+.member-remove-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.member-owner-note {
+  color: #647388;
+  font-size: 0.78rem;
+  grid-column: 2 / -1;
+  margin: 0;
+  text-align: right;
+}
+
+.member-remove-confirmation {
+  align-items: center;
+  background: #fff4f3;
+  border: 1px solid #e1b5b2;
+  border-radius: 8px;
+  display: flex;
+  gap: 14px;
+  grid-column: 2 / -1;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+.member-remove-confirmation p {
+  color: #6f3734;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.member-remove-confirmation > div {
+  display: flex;
+  gap: 8px;
+}
+
+.member-remove-confirmation .danger-action {
+  margin-top: 0;
+  min-height: 42px;
+}
+
+.member-row-error {
+  color: #9d302c;
+  font-size: 0.8125rem;
+  grid-column: 2 / -1;
+  margin: 0;
+  text-align: right;
+}
+
+.member-add-form {
+  display: grid;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.member-add-form .form-field {
+  min-width: 0;
+}
+
+.member-add-form input,
+.member-add-form select {
+  width: 100%;
+}
+
+.member-add-form select[aria-invalid='true'] {
+  border-color: #b5403b;
+}
+
+.member-submit-action {
+  justify-self: stretch;
+  margin-top: 2px;
+}
+
+.member-alert {
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  padding: 11px 12px;
+}
+
+.member-alert-error {
+  background: #fff4f3;
+  border: 1px solid #e1b5b2;
+  color: #8e302b;
+}
+
+.member-pagination {
+  border-top: 1px solid #e2e8f0;
+  margin: 0;
+  padding: 16px 22px;
+}
+
+.member-list-panel > .project-feedback {
+  border: 0;
+  border-radius: 0;
+}
+
+.member-list-skeleton .member-row {
+  grid-template-columns: 42px minmax(150px, 1fr) 72px;
+}
+
+.member-skeleton-block,
+.member-skeleton-line {
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+  background: #e3e9f0;
+}
+
+.member-skeleton-line {
+  border-radius: 5px;
+  display: block;
+  height: 10px;
+  width: min(220px, 75%);
+}
+
+.member-skeleton-line-strong {
+  height: 13px;
+  width: min(150px, 55%);
+}
+
+.member-skeleton-role {
+  height: 26px;
+  width: 66px;
+}
+
+.sr-only {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.member-success-notice button:focus-visible,
+.member-row-controls select:focus-visible,
+.member-add-form select:focus-visible,
+.ownership-transfer-confirmation button:focus-visible,
+.member-remove-trigger:focus-visible {
+  outline: 3px solid #8cc3f7;
+  outline-offset: 2px;
+}
+
+@media (max-width: 940px) {
+  .member-management-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .member-page-heading {
+    align-items: start;
+  }
+
+  .member-access-badge {
+    justify-self: start;
+  }
+
+  .member-row {
+    align-items: start;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    padding: 16px;
+  }
+
+  .member-row-controls,
+  .member-owner-note,
+  .member-remove-confirmation,
+  .member-row-error {
+    grid-column: 1 / -1;
+  }
+
+  .member-row-controls {
+    align-items: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .member-remove-trigger {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+
+  .member-owner-note,
+  .member-row-error {
+    text-align: left;
+  }
+
+  .member-remove-confirmation {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .member-remove-confirmation > div {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 420px) {
+  .member-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .member-row {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .member-role-cell {
+    grid-column: 2;
+  }
+
+  .member-row-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .member-remove-trigger {
+    grid-column: 1;
+  }
+
+  .member-remove-confirmation > div {
+    flex-direction: column-reverse;
+  }
+
+  .member-remove-confirmation button {
+    width: 100%;
+  }
+
+  .member-add-panel {
+    padding: 20px;
+  }
+
+  .ownership-transfer-confirmation > div {
+    display: grid;
+  }
+
+  .ownership-transfer-confirmation button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member-list {
+    transition: none;
+  }
+
+  .member-skeleton-block,
+  .member-skeleton-line {
+    animation: none;
+  }
+}

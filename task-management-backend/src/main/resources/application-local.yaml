@@ -1,0 +1,9 @@
+task-management:
+  seed:
+    enabled: true
+  storage:
+    minio:
+      endpoint: ${TASKFLOW_STORAGE_ENDPOINT:http://localhost:9000}
+      access-key: ${TASKFLOW_STORAGE_ACCESS_KEY:taskflow-local-access}
+      secret-key: ${TASKFLOW_STORAGE_SECRET_KEY:taskflow-local-secret}
+      bucket: ${TASKFLOW_STORAGE_BUCKET:taskflow-attachments}
